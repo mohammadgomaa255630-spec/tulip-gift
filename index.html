@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواليب جفت | مصنع الحب</title>
+<meta name="description" content="تواليب جفت: بوكسات وبوكيهات هدايا لكل المناسبات، اطلب عبر واتساب.">
+<link rel="icon" href="m1.jpg">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <img src="m1.jpg" alt="شعار تواليب جفت" width="44" height="44">
+    <span>تواليب جفت</span>
+  </a>
+  <button class="cart-btn" id="openCart" aria-label="فتح السلة">
+    <span aria-hidden="true">🛒</span> السلة <b id="count">0</b>
+  </button>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>تواليب جفت</h1>
+      <p class="tag">مصنع الحب</p>
+      <p>بوكسات وبوكيهات هدايا مجهّزة بعناية لكل مناسبة: عيد الأم، التخرج، الخطوبة وغيرها.</p>
+      <a class="btn" href="#products">تصفح المنتجات</a>
+    </div>
+    <img class="hero-logo" src="m1.jpg" alt="" width="220" height="220">
+  </section>
+
+  <section class="why" aria-label="مميزاتنا">
+    <h2 class="why-title reveal">ما يميزنا عن غيرنا</h2>
+    <p class="why-sub reveal" style="--d:.1s">متجرنا متخصص بالهدايا</p>
+    <div class="why-grid">
+      <article class="feat reveal" style="--d:.1s">
+        <div class="ico"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></div>
+        <h3>فروع في الولايات</h3>
+        <p>توصيل يصلك أينما كنت</p>
+      </article>
+      <article class="feat reveal" style="--d:.25s">
+        <div class="ico"><i class="fa-solid fa-medal" aria-hidden="true"></i></div>
+        <h3>٥ / ٥ نجوم</h3>
+        <div class="stars" aria-hidden="true">
+          <i class="fa-solid fa-star" style="--i:0"></i><i class="fa-solid fa-star" style="--i:1"></i><i class="fa-solid fa-star" style="--i:2"></i><i class="fa-solid fa-star" style="--i:3"></i><i class="fa-solid fa-star" style="--i:4"></i>
+        </div>
+        <p>تقييم عملائنا الكرام</p>
+      </article>
+      <article class="feat reveal" style="--d:.4s">
+        <div class="ico"><i class="fa-solid fa-handshake" aria-hidden="true"></i></div>
+        <h3>عملاء موثوقون</h3>
+        <p>ثقة جميع عملائنا الكرام</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="shop" id="products">
+    <h2>منتجاتنا</h2>
+    <div class="chips" id="chips" role="group" aria-label="التصنيفات"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer id="contact">
+  <h2 class="reveal">للطلب أو التواصل راسلنا على</h2>
+  <div class="social reveal" style="--d:.15s">
+    <a class="soc wa" id="lnkWa" href="#" target="_blank" rel="noopener" hidden><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> واتساب</a>
+    <a class="soc fb" id="lnkFb" href="#" target="_blank" rel="noopener" hidden><i class="fa-brands fa-facebook-f" aria-hidden="true"></i> فيسبوك</a>
+    <a class="soc ig" id="lnkIg" href="#" target="_blank" rel="noopener" hidden><i class="fa-brands fa-instagram" aria-hidden="true"></i> إنستغرام</a>
+    <a class="soc x" id="lnkTw" href="#" target="_blank" rel="noopener" hidden><i class="fa-brands fa-x-twitter" aria-hidden="true"></i> تويتر</a>
+  </div>
+  <small>© 2026 تواليب جفت. جميع الحقوق محفوظة.</small>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-label="سلة المشتريات" hidden>
+  <div class="drawer-head">
+    <h2>سلتك</h2>
+    <button class="x" id="closeCart" aria-label="إغلاق">✕</button>
+  </div>
+  <div id="items" class="items"></div>
+  <div class="checkout" id="checkout">
+    <p class="total">الإجمالي: <b id="total">0</b></p>
+    <label>الاسم<input id="cName" autocomplete="name"></label>
+    <label>المدينة / الولاية<input id="cCity" autocomplete="address-level2"></label>
+    <label>ملاحظات (اختياري)<input id="cNote"></label>
+    <p class="msg" id="msg" role="alert"></p>
+    <button class="btn wa" id="send">إرسال الطلب عبر واتساب</button>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}})},{threshold:.2});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>

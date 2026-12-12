@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة التحكم | تواليب جفت</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:760px;margin:0 auto;padding:20px 16px 60px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:20px}
+.box h2{font-size:22px;margin-bottom:12px}
+form.f{display:flex;flex-direction:column;gap:10px}
+form.f label{display:flex;flex-direction:column;gap:2px;font-size:15px}
+form.f input,form.f textarea,form.f select{padding:10px;border:1.5px solid var(--line);border-radius:8px;font:inherit;background:#fff;color:var(--ink)}
+form.f .inline{flex-direction:row;align-items:center;gap:8px}
+form.f .inline input{width:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview{width:140px;height:105px;border-radius:10px;background:#f1dfe8;object-fit:cover;display:none}
+.btn.sec{background:none;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sec:hover{background:#f1dfe8}
+.btn.small{padding:6px 12px;font-size:14px}
+.btn.del{background:#b3261e}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.prow{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow .thumb{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#f1dfe8;display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.prow .meta{flex:1;min-width:0}
+.prow .meta b{display:block}
+.prow .meta small{color:var(--muted)}
+.off{opacity:.55}
+.toast{position:fixed;bottom:18px;inset-inline:16px;max-width:420px;margin:auto;background:var(--plum);color:#fff;padding:12px 16px;border-radius:10px;text-align:center;z-index:50;display:none}
+.toast.err{background:#b3261e}
+.err-msg{color:#b3261e;margin:0;min-height:1.2em}
+@media (max-width:520px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand"><span>لوحة تحكم تواليب جفت</span></span>
+  <span>
+    <a href="index.html" style="margin-inline-end:12px">المتجر</a>
+    <button class="cart-btn" id="logout" hidden>خروج</button>
+  </span>
+</header>
+
+<main class="wrap">
+
+  <section class="box" id="login">
+    <h2>تسجيل الدخول</h2>
+    <form class="f" id="loginForm">
+      <label>البريد الإلكتروني<input type="email" id="email" autocomplete="username" required></label>
+      <label>كلمة السر<input type="password" id="pass" autocomplete="current-password" required></label>
+      <p class="err-msg" id="loginMsg" role="alert"></p>
+      <button class="btn" type="submit">دخول</button>
+    </form>
+  </section>
+
+  <div id="panel" hidden>
+
+    <section class="box">
+      <h2 id="formTitle">إضافة منتج جديد</h2>
+      <form class="f" id="pForm">
+        <label>اسم المنتج<input id="pName" required></label>
+        <div class="two">
+          <label>التصنيف<input id="pCat" list="cats" placeholder="مثال: بوكسات" required></label>
+          <label>السعر (جنيه)<input id="pPrice" type="number" min="0" step="any" inputmode="numeric" required></label>
+        </div>
+        <datalist id="cats"><option value="بوكسات"><option value="بوكيهات"></datalist>
+        <label>الوصف<textarea id="pDesc" rows="3" placeholder="ماذا يحتوي المنتج؟"></textarea></label>
+        <label>الصورة<input id="pImg" type="file" accept="image/*"></label>
+        <img class="preview" id="preview" alt="معاينة الصورة">
+        <label class="inline"><input type="checkbox" id="pAvail" checked> متوفر للبيع</label>
+        <div class="actions">
+          <button class="btn" type="submit" id="pSave">حفظ المنتج</button>
+          <button class="btn sec" type="button" id="pCancel" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="box">
+      <h2>المنتجات</h2>
+      <div id="list"></div>
+    </section>
+
+    <section class="box">
+      <h2>بيانات المتجر</h2>
+      <form class="f" id="sForm">
+        <label>رقم واتساب لاستقبال الطلبات (بالصيغة الدولية، بدون + أو أصفار)
+          <input id="sWa" inputmode="numeric" placeholder="2499XXXXXXXX" dir="ltr"></label>
+        <label>رابط فيسبوك<input id="sFb" type="url" dir="ltr"></label>
+        <label>رابط إنستغرام<input id="sIg" type="url" dir="ltr"></label>
+        <label>رابط تويتر (X)<input id="sTw" type="url" dir="ltr"></label>
+        <button class="btn" type="submit">حفظ البيانات</button>
+      </form>
+    </section>
+
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
